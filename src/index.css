@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Mozilla Headline Variable", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  --font-display: "Mozilla Headline Variable", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  --color-ink: #1a1a1a;
+  --color-muted: #6e6a63;
+  --color-paper: #f7f5f1;
+  --color-paper-soft: #efece6;
+  --color-line: rgba(26, 26, 26, 0.12);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-fade-in,
+  .animate-fade-up {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  color: var(--color-ink);
+  background:
+    radial-gradient(ellipse 80% 50% at 10% 0%, #ebe6dc 0%, transparent 55%),
+    radial-gradient(ellipse 60% 40% at 100% 20%, #e4e8e4 0%, transparent 45%),
+    var(--color-paper);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.9s ease forwards;
+}
+
+.animate-fade-up {
+  animation: fade-up 0.7s ease forwards;
+}
+
+.animation-delay-150 {
+  animation-delay: 150ms;
+}
